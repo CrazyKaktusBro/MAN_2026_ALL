@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Олімпіада</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=6">
+</head>
+<body>
+<button id="theme" type="button"></button>
+<main>
+
+<section id="s-email" class="on">
+  <h1>Вхід</h1>
+  <label for="email"><p>Електронна пошта</p></label>
+  <input id="email" type="email" placeholder="name@example.com" autocomplete="email">
+  <div id="e-err" class="err"></div>
+  <button id="b-email">Продовжити</button>
+</section>
+
+<section id="s-choice">
+  <h1>Олімпіада</h1>
+  <p id="who"></p>
+  <div id="note" hidden>
+    <p class="ok">Реєстрацію завершено. Ваш код доступу:</p>
+    <div id="mycode" style="font:600 2rem/1.2 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.12em;margin:12px 0;user-select:all"></div>
+    <p>Збережіть його: він потрібен для входу на олімпіаду. <span id="mailed"></span></p>
+  </div>
+  <button id="b-reg">Зареєструватись на олімпіаду</button>
+  <button id="b-login" class="ghost">Увійти на олімпіаду</button>
+  <button class="back" data-go="s-email">Змінити пошту</button>
+</section>
+
+<section id="s-name">
+  <h1>Реєстрація</h1>
+  <label for="fio"><p>Прізвище, ім’я та по батькові</p></label>
+  <input id="fio" type="text" placeholder="Шевченко Тарас Григорович" autocomplete="name">
+  <label for="tch"><p>Вчитель(і), який(і) вас готує(ють)</p></label>
+  <input id="tch" type="text" placeholder="Прізвище І. П. (якщо кілька — через кому)" autocomplete="off">
+  <div id="n-err" class="err"></div>
+  <button id="b-name">Далі</button>
+  <button class="back" data-go="s-choice">Назад</button>
+</section>
+
+<section id="s-region">
+  <h1>Навчальний заклад</h1>
+  <label for="reg"><p>Область</p></label>
+  <select id="reg"><option value="">Оберіть область</option><option>Вінницька область</option><option>Волинська область</option><option>Дніпропетровська область</option><option>Донецька область</option><option>Житомирська область</option><option>Закарпатська область</option><option>Запорізька область</option><option>Івано-Франківська область</option><option>Київська область</option><option>Кіровоградська область</option><option>Луганська область</option><option>Львівська область</option><option>Миколаївська область</option><option>Одеська область</option><option>Полтавська область</option><option>Рівненська область</option><option>Сумська область</option><option>Тернопільська область</option><option>Харківська область</option><option>Херсонська область</option><option>Хмельницька область</option><option>Черкаська область</option><option>Чернівецька область</option><option>Чернігівська область</option><option>м. Київ</option><option>АР Крим</option><option>м. Севастополь</option></select>
+  <label for="dist" id="ld" hidden><p>Район</p></label>
+  <select id="dist" hidden></select>
+  <label for="school-sel" id="ls" hidden><p>Навчальний заклад</p></label>
+  <select id="school-sel" hidden></select>
+  <label for="school" id="lt" hidden><p>Навчальний заклад (назва або номер)</p></label>
+  <input id="school" type="text" placeholder="Харківський Академічний Ліцей № 45" autocomplete="organization" hidden>
+  <div id="r-err" class="err"></div>
+  <button id="b-region">Далі</button>
+  <button class="back" data-go="s-name">Назад</button>
+</section>
+
+<section id="s-class">
+  <h1>Клас</h1>
+  <div id="classes"></div>
+  <div id="k-err" class="err"></div>
+  <button id="b-class">Далі</button>
+  <button class="back" data-go="s-region">Назад</button>
+</section>
+
+<section id="s-pick">
+  <h1>Оберіть олімпіаду</h1>
+  <div id="list"></div>
+  <div id="p-err" class="err"></div>
+  <button id="b-pick">Завершити реєстрацію</button>
+  <button class="back" data-go="s-class">Назад</button>
+</section>
+
+<section id="s-code">
+  <h1>Код доступу</h1>
+  <label for="code"><p>Введіть код доступу (8 літер і цифр)</p></label>
+  <input id="code" type="text" maxlength="8" placeholder="XXXXXXXX" autocomplete="off" autocapitalize="characters" spellcheck="false" style="text-transform:uppercase;letter-spacing:.12em">
+  <div id="c-err" class="err"></div>
+  <button id="b-code">Увійти</button>
+  <button class="back" data-go="s-choice">Назад</button>
+</section>
+
+<section id="s-exam">
+  <h1 id="ex-title">Математика</h1>
+  <p id="ex-who"></p>
+  <p id="timer"></p>
+  <div id="tasks"></div>
+  <div id="x-err" class="err"></div>
+  <button id="b-send">Здати завдання</button>
+  <div id="sure" hidden>
+    <p>Ви впевнені, що хочете здати завдання? Повернутись до них після цього буде неможливо.</p>
+    <button id="sure-yes">Так, здати</button>
+    <button id="sure-no" class="ghost">Ні, повернутись до завдань</button>
+  </div>
+</section>
+
+<section id="s-proct">
+  <h1>Прокторінг</h1>
+  <p>Завантажте запис прокторінгу у форматі MP4. Не закривайте й не оновлюйте сторінку, доки завантаження не завершиться.</p>
+  <label class="upbtn">Обрати файл MP4<input id="pfile" type="file" accept="video/mp4,.mp4"></label>
+  <p id="pname"></p>
+  <progress id="pbar" value="0" max="100" hidden></progress>
+  <div id="p-st" class="err"></div>
+  <button id="b-proct" disabled>Завантажити</button>
+</section>
+
+<section id="s-done">
+  <h1>Завдання здано</h1>
+  <p>Дякуємо за участь. Повернутись до олімпіади з цим кодом неможливо. Результати буде опубліковано після перевірки.</p>
+  <button id="b-home">На початок</button>
+</section>
+
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script>
+(function(){
+  var root=document.documentElement,b=document.getElementById("theme");
+  function cur(){var t=root.getAttribute("data-theme");if(t)return t;return window.matchMedia&&matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light"}
+  function apply(t,save){
+    root.setAttribute("data-theme",t);
+    b.textContent=t==="dark"?"Світла тема":"Темна тема";
+    b.setAttribute("aria-label",t==="dark"?"Увімкнути світлу тему":"Увімкнути темну тему");
+    if(save){try{localStorage.setItem("theme",t)}catch(e){}}
+  }
+  apply(cur(),false);
+  b.onclick=function(){apply(cur()==="dark"?"light":"dark",true)};
+})();
+var st={email:"",fio:"",olymp:""};
+function $(i){return document.getElementById(i)}
+function show(id){
+  document.querySelectorAll("section").forEach(function(s){s.classList.toggle("on",s.id===id)});
+  document.querySelector("main").classList.toggle("wide",id==="s-exam");
+  var f=document.querySelector("#"+id+" input[type=email],#"+id+" input[type=text]");
+  if(f)f.focus({preventScroll:true});
+  window.scrollTo(0,0);
+}
+document.querySelectorAll("[data-go]").forEach(function(b){b.onclick=function(){show(b.dataset.go)}});
+
+// пошта й ім'я зберігаються в адресі (#e=…&n=…) — після реєстрації повертаємось на вибір «вхід / реєстрація»
+function setHash(){var p=new URLSearchParams();if(st.email)p.set("e",st.email);if(st.fio)p.set("n",st.fio);if(st.teachers)p.set("t",st.teachers);history.replaceState(null,"",location.pathname+location.search+(p.toString()?"#"+p.toString():""))}
+function clearHash(){history.replaceState(null,"",location.pathname+location.search)}
+function toChoice(){$("who").textContent=st.email+(st.fio?" · "+st.fio:"");show("s-choice")}
+// 1. email
+$("b-email").onclick=function(){
+  var v=$("email").value.trim();
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)){$("e-err").textContent="Введіть коректну електронну пошту.";return}
+  $("e-err").textContent="";st.email=v;setHash();$("note").hidden=true;toChoice();
+};
+$("s-choice").querySelector("[data-go]").addEventListener("click",function(){st.email="";st.fio="";$("email").value="";$("fio").value="";clearHash()});
+// 2. choice
+$("b-reg").onclick=function(){$("note").hidden=true;if(st.fio)$("fio").value=st.fio;if(st.teachers)$("tch").value=st.teachers;show("s-name")};
+$("b-login").onclick=function(){$("code").value="";$("c-err").textContent="";show("s-code")};
+// reg: name
+$("b-name").onclick=function(){
+  var v=$("fio").value.trim().replace(/\s+/g," ");
+  if(v.split(" ").length<2){$("n-err").textContent="Вкажіть щонайменше прізвище та ім’я.";return}
+  var t=$("tch").value.trim().replace(/\s+/g," ");
+  if(t.length<2){$("n-err").textContent="Вкажіть вчителя (якщо кілька — через кому).";return}
+  $("n-err").textContent="";st.fio=v;st.teachers=t;setHash();show("s-region");loadGeo();
+};
+// reg: область → район → Навчальний заклад (списки з таблиць «області», «райони», «Навчальний заклад»)
+var GEO=null,SCHL=null;
+function opt(t,v){var o=document.createElement("option");o.textContent=t;o.value=v;return o}
+function loadGeo(){
+  if(GEO)return;
+  api({action:"geo"}).then(function(d){
+    if(!d.ok||!d.regions||!d.regions.length)return;   // немає таблиць — лишається запасний список і ручне введення Навчальний заклад
+    GEO=d;var sel=$("reg");sel.innerHTML="";
+    sel.appendChild(opt("Оберіть область",""));
+    d.regions.forEach(function(r){sel.appendChild(opt(r,r))});
+  }).catch(function(){});
+}
+function syncSchool(){
+  var list=!!(SCHL&&SCHL.length),picked=$("reg").value!=="",needD=!$("dist").hidden,dOk=!needD||$("dist").value!=="";
+  var other=$("school-sel").value==="__other";
+  $("ls").hidden=$("school-sel").hidden=!(picked&&dOk&&list);
+  $("lt").hidden=$("school").hidden=!(picked&&dOk&&(!list||other));
+}
+function loadSchoolList(r,d){
+  var ss=$("school-sel");ss.innerHTML="";SCHL=null;
+  api({action:"schools",region:r,district:d}).then(function(x){
+    if($("reg").value!==r||($("dist").hidden?"":$("dist").value)!==d)return;
+    SCHL=(x.ok&&x.list)||[];
+    if(SCHL.length){
+      ss.appendChild(opt("Оберіть навчальний заклад",""));SCHL.forEach(function(n){ss.appendChild(opt(n,n))});
+      ss.appendChild(opt("Мого навчального закладу немає в списку","__other"));
+    }
+    syncSchool();
+  }).catch(function(){SCHL=[];syncSchool()});
+}
+$("reg").onchange=function(){
+  var r=this.value;SCHL=null;$("school-sel").innerHTML="";$("dist").innerHTML="";$("ld").hidden=$("dist").hidden=true;
+  if(r===""){syncSchool();return}
+  var ds=GEO&&GEO.districts[r];
+  if(ds&&ds.length){
+    $("dist").appendChild(opt("Оберіть район",""));ds.forEach(function(x){$("dist").appendChild(opt(x,x))});
+    $("ld").hidden=$("dist").hidden=false;syncSchool();
+  }else if(GEO){loadSchoolList(r,"")}else syncSchool();
+};
+$("dist").onchange=function(){
+  SCHL=null;$("school-sel").innerHTML="";
+  if(this.value==="")syncSchool();else loadSchoolList($("reg").value,this.value);
+};
+$("school-sel").onchange=function(){syncSchool();if(this.value==="__other")$("school").focus()};
+$("b-region").onclick=function(){
+  var r=$("reg").value,e=$("r-err");
+  if(r===""){e.textContent="Оберіть область.";return}
+  var dv="";
+  if(!$("dist").hidden){dv=$("dist").value;if(dv===""){e.textContent="Оберіть район.";return}}
+  var sc;
+  if(!$("school-sel").hidden){
+    var sv=$("school-sel").value;
+    if(sv===""){e.textContent="Оберіть навчальний заклад.";return}
+    sc=sv==="__other"?$("school").value:sv;
+  }else sc=$("school").value;
+  sc=sc.trim().replace(/\s+/g," ");
+  if(sc.length<2){e.textContent="Вкажіть навчальний заклад.";return}
+  e.textContent="";st.region=r;st.district=dv;st.school=sc;show("s-class");
+};
+// reg: class
+$("classes").innerHTML=[5,6,7,8,9,10,11].map(function(k){
+  return '<label class="opt"><input type="radio" name="kl" value="'+k+'"><span>'+k+' клас</span></label>'}).join("");
+$("b-class").onclick=function(){
+  var r=document.querySelector("input[name=kl]:checked");
+  if(!r){$("k-err").textContent="Оберіть клас.";return}
+  $("k-err").textContent="";st.klass=r.value;show("s-pick");loadPick();
+};
+// reg: pick — лише олімпіади, у яких є папки його області та району
+var WEB_APP_URL="https://script.google.com/macros/s/AKfycbyst9nVqoViHYjR2KKP_Jgmir1SIIFI-MRlq5heSY5Dvc6YJ3Ec6tVjgnmkktpM3rYg/exec";
+function fmt(ms){return new Date(ms).toLocaleString("uk-UA",{timeZone:"Europe/Kyiv",day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})}
+function loadPick(){
+  $("list").innerHTML="<p>Завантаження…</p>";$("b-pick").disabled=true;$("p-err").textContent="";
+  api({action:"status",region:st.region,district:st.district,klass:st.klass}).then(function(d){
+    if(!d.ok)throw new Error(d.error||"помилка сервера");
+    var names=Object.keys(d.st);
+    if(!names.length){$("list").innerHTML="";$("p-err").textContent="Для вашого району та класу зараз немає олімпіад із завданнями.";return}
+    var any=false;
+    $("list").innerHTML=names.map(function(o){
+      var s=(d.st[o]&&d.st[o].reg)||{s:"closed"},open=s.s==="open";any=any||open;
+      var note=open?(s.until?"відкрито до "+fmt(s.until):""):s.s==="soon"?"відкриється "+fmt(s.at):"реєстрацію закрито";
+      return '<label class="opt"'+(open?'':' style="opacity:.5"')+'><input type="radio" name="ol" value="'+o+'"'+(open?'':' disabled')+'><span>'+o+(note?'<br><small style="color:var(--mute)">'+note+'</small>':'')+'</span></label>'}).join("");
+    $("b-pick").disabled=!any;
+    if(!any)$("p-err").textContent="Реєстрація зараз закрита.";
+  }).catch(function(e){var m=(e&&e.message)||"";if(e instanceof SyntaxError||m==="Failed to fetch")m="сервер не відповідає: не оновлено або не авторизовано";$("list").innerHTML="";$("p-err").textContent="Не вдалося завантажити список ("+m+"). Оновіть сторінку."});
+}
+$("b-pick").onclick=function(){
+  var r=document.querySelector("input[name=ol]:checked");
+  if(!r){$("p-err").textContent="Оберіть одну олімпіаду.";return}
+  st.olymp=r.value;$("p-err").textContent="";
+  var btn=$("b-pick");btn.disabled=true;btn.textContent="Збереження…";
+  fetch(WEB_APP_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},
+    body:JSON.stringify({email:st.email,fio:st.fio,olymp:st.olymp,region:st.region,district:st.district,school:st.school,klass:st.klass,teachers:st.teachers})})
+  .then(function(x){return x.json()})
+  .then(function(d){
+    if(!d.ok)throw new Error(d.error||"error");
+    $("reg").value="";$("dist").innerHTML="";$("school").value="";$("school-sel").innerHTML="";SCHL=null;
+    $("ld").hidden=$("dist").hidden=true;syncSchool();r.checked=false;
+    var kr=document.querySelector("input[name=kl]:checked");if(kr)kr.checked=false;
+    $("mycode").textContent=d.code;
+    $("mailed").textContent=d.mailed?"Копію також надіслано на вашу пошту.":"";
+    $("note").hidden=false;toChoice();
+  })
+  .catch(function(e){var m=e&&e.message;$("p-err").textContent=m==="exists"?"Ви вже зареєстровані на цю олімпіаду.":m==="closed"?"Реєстрацію на цю олімпіаду закрито.":m==="unavailable"?"Ця олімпіада недоступна для вашої області або району.":"Не вдалося зберегти ("+(m==="missing fields"?"не заповнені область, Навчальний заклад або клас — поверніться назад і перевірте":(e instanceof SyntaxError||m==="Failed to fetch")?"сервер не відповідає: не оновлено розгортання або немає дозволів":m)+"). Спробуйте ще раз."})
+  .finally(function(){btn.disabled=false;btn.textContent="Завершити реєстрацію"});
+};
+// login: code
+function enter(){
+  var c=$("code").value.trim().toUpperCase();
+  if(c.length!==8){$("c-err").textContent="Код має містити 8 символів.";return}
+  var btn=$("b-code");btn.disabled=true;btn.textContent="Перевірка…";
+  fetch(WEB_APP_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},
+    body:JSON.stringify({action:"login",code:c})})
+  .then(function(x){return x.json()})
+  .then(function(d){
+    if(!d.ok)throw new Error(d.error==="closed"?(d.state==="soon"?"soon:"+d.at:"closed"):d.error==="finished"?"finished":"bad");
+    $("c-err").textContent="";st.email=d.email;st.fio=d.fio;st.olymp=d.olymp;st.code=c;
+    st.until=d.until;st.off=d.now-Date.now();st.files=d.files||[];st.texts=d.texts||{};
+    if(d.phase==="proctor"){showProct();return}
+    openExam();
+  })
+  .catch(function(e){var m=(e&&e.message)||"";$("c-err").textContent=m==="finished"?"Цей код уже використано: завдання здано, повторний вхід неможливий.":m==="closed"?"Вхід на цю олімпіаду зараз закритий.":m.indexOf("soon:")===0?"Вхід відкриється "+fmt(+m.slice(5))+".":"Невірний код або немає зв’язку. Спробуйте ще раз."})
+  .finally(function(){btn.disabled=false;btn.textContent="Увійти"});
+}
+var PDF_WORKER="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js",pdfReady=null;
+function api(body){
+  return fetch(WEB_APP_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(body)}).then(function(x){return x.json()});
+}
+function initPdf(){
+  if(!pdfReady)pdfReady=fetch(PDF_WORKER).then(function(r){return r.text()}).then(function(t){
+    pdfjsLib.GlobalWorkerOptions.workerSrc=URL.createObjectURL(new Blob([t],{type:"text/javascript"}));
+  });
+  return pdfReady;
+}
+function b64ToBytes(b){var s=atob(b),a=new Uint8Array(s.length);for(var i=0;i<s.length;i++)a[i]=s.charCodeAt(i);return a}
+function stamp(ctx,w,h){
+  ctx.save();ctx.globalAlpha=.07;ctx.fillStyle="#000";ctx.font="600 "+Math.round(w/30)+"px sans-serif";
+  ctx.rotate(-Math.PI/6);var t=st.fio+" · "+st.code;
+  for(var y=-h;y<h*1.5;y+=w/5)for(var x=-w;x<w*1.5;x+=w/1.6)ctx.fillText(t,x,y);
+  ctx.restore();
+}
+// Кнопка «Завантажити завдання» — лише для завдань, у таблиці яких указано «файл»
+function addDownload(box,bytes,name,mime){
+  mime=mime||"application/pdf";
+  var a=document.createElement("a");a.className="tgl";
+  a.textContent=mime==="application/pdf"?"Завантажити завдання (PDF)":"Завантажити завдання";
+  a.href=URL.createObjectURL(new Blob([bytes],{type:mime}));a.download=name;
+  box.parentNode.insertBefore(a,box);
+}
+async function renderPdf(bytes,box){
+  await initPdf();
+  var pdf=await pdfjsLib.getDocument({data:bytes}).promise;
+  if(pdf.numPages>2){   // довгі завдання (3+ сторінок) можна згорнути
+    var tg=document.createElement("button");tg.type="button";tg.className="tgl";
+    tg.setAttribute("aria-controls",box.id);
+    var lab=function(){var c=box.classList.contains("collapsed");tg.textContent=(c?"Розгорнути завдання":"Згорнути завдання")+" ("+pdf.numPages+" стор.)";tg.setAttribute("aria-expanded",c?"false":"true")};
+    tg.onclick=function(){box.classList.toggle("collapsed");lab()};
+    lab();box.parentNode.insertBefore(tg,box);
+  }
+  var dpr=Math.min(window.devicePixelRatio||1,2),cw=Math.min(box.clientWidth||700,1000);
+  for(var n=1;n<=pdf.numPages;n++){
+    var page=await pdf.getPage(n),v0=page.getViewport({scale:1}),v=page.getViewport({scale:cw*dpr/v0.width});
+    var cv=document.createElement("canvas");cv.width=Math.floor(v.width);cv.height=Math.floor(v.height);
+    var ctx=cv.getContext("2d");ctx.fillStyle="#fff";ctx.fillRect(0,0,cv.width,cv.height);
+    await page.render({canvasContext:ctx,viewport:v}).promise;
+    stamp(ctx,cv.width,cv.height);
+    var img=new Image();img.className="page";img.alt="Сторінка "+n;img.draggable=false;
+    img.src=cv.toDataURL("image/jpeg",.85);box.appendChild(img);
+  }
+}
+async function renderImage(bytes,mime,box){
+  return new Promise(function(res,rej){
+    var url=URL.createObjectURL(new Blob([bytes],{type:mime})),im=new Image();
+    im.onload=function(){
+      var cw=Math.min(box.clientWidth||700,1000),dpr=Math.min(window.devicePixelRatio||1,2);
+      var w=Math.min(im.naturalWidth,Math.floor(cw*dpr)),h=Math.floor(im.naturalHeight*w/im.naturalWidth);
+      var cv=document.createElement("canvas");cv.width=w;cv.height=h;
+      var ctx=cv.getContext("2d");ctx.fillStyle="#fff";ctx.fillRect(0,0,w,h);
+      ctx.drawImage(im,0,0,w,h);
+      stamp(ctx,w,h);
+      var out=new Image();out.className="page";out.alt="Завдання";out.draggable=false;
+      out.src=cv.toDataURL("image/jpeg",.85);box.appendChild(out);
+      URL.revokeObjectURL(url);res();
+    };
+    im.onerror=function(){URL.revokeObjectURL(url);rej(new Error("img"))};
+    im.src=url;
+  });
+}
+var tmr=null;
+var OKEXT=["pdf","jpg","jpeg","png","webp","heic","doc","docx","txt"];
+function fileRow(list,f){
+  var row=document.createElement("div");row.className="fi";
+  var n=document.createElement("span");n.textContent=f.name;row.appendChild(n);
+  if(!st.locked&&!st.ending){
+    var x=document.createElement("button");x.className="back";x.textContent="Видалити";x.setAttribute("aria-label","Видалити "+f.name);
+    x.onclick=function(){x.disabled=true;api({action:"delfile",code:st.code,id:f.id}).then(function(d){if(!d.ok)throw 0;row.remove()}).catch(function(){x.disabled=false;$("x-err").textContent="Не вдалося видалити файл."})};
+    row.appendChild(x);
+  }
+  list.appendChild(row);
+}
+function uploadFiles(k,files,list){
+  Array.prototype.forEach.call(files,function(file){
+    var ext=(file.name.split(".").pop()||"").toLowerCase();
+    if(OKEXT.indexOf(ext)<0){$("x-err").textContent="Тип файлу не підтримується ("+file.name+"). Дозволено: "+OKEXT.join(", ")+".";return}
+    if(file.size>10*1024*1024){$("x-err").textContent="Файл завеликий (макс. 10 МБ): "+file.name;return}
+    var ph=document.createElement("div");ph.className="fi ph";ph.textContent="Завантаження: "+file.name+"…";list.appendChild(ph);
+    var fr=new FileReader();
+    fr.onload=function(){
+      api({action:"upload",code:st.code,task:k,name:file.name,mime:file.type,b64:String(fr.result).split(",")[1]}).then(function(d){
+        ph.remove();
+        if(!d.ok){$("x-err").textContent=d.error==="closed"?"Час вийшов, файл не прийнято.":d.error==="submitted"?"Відповіді вже надіслано.":"Не вдалося завантажити "+file.name+". Спробуйте ще раз.";return}
+        $("x-err").textContent="";fileRow(list,{id:d.id,name:d.name});
+      }).catch(function(){ph.remove();$("x-err").textContent="Не вдалося завантажити "+file.name+". Перевірте з’єднання."});
+    };
+    fr.readAsDataURL(file);
+  });
+}
+// Час вийшов: блокуємо додавання файлів; усе вже завантажене лишається збереженим
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
+function getVal(x){
+  if(x.tagName==="TEXTAREA")return x.value;
+  if(x.classList.contains("seq"))return Array.prototype.map.call(x.querySelectorAll("li"),function(li){return li.dataset.v}).join("\n");
+  return Array.prototype.filter.call(x.querySelectorAll("input"),function(c){return c.checked}).map(function(c){return c.value}).join("\n");
+}
+function answerEls(){return document.querySelectorAll("#tasks textarea, #tasks .test")}
+  function seqHtml(n,opts){
+  if(!opts||!opts.length)return '<p class="err" style="min-height:0">Варіанти відповідей не задано. Зверніться до організатора.</p>';
+  return '<div class="test seq" data-k="'+n+'"><p>Розташуйте елементи в правильному порядку (зверху — перший). Перетягуйте або користуйтесь стрілками:</p><ol class="seqlist">'
+    +opts.map(function(o){
+      return '<li class="opt" draggable="true" data-v="'+esc(o)+'"><span class="t">'+esc(o)+'</span><button type="button" class="back up" aria-label="Вище">↑</button><button type="button" class="back dn" aria-label="Нижче">↓</button></li>';
+    }).join("")+'</ol></div>';
+}
+function initSeq(x,v){
+  var ol=x.querySelector("ol"),items=Array.prototype.slice.call(ol.children),order=v?v.split("\n"):null;
+  if(order){
+    items.sort(function(a,b){var ia=order.indexOf(a.dataset.v),ib=order.indexOf(b.dataset.v);return (ia<0?999:ia)-(ib<0?999:ib)});
+  }else{
+    for(var i=items.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=items[i];items[i]=items[j];items[j]=t}
+  }
+  items.forEach(function(li){ol.appendChild(li)});
+  var changed=function(){clearTimeout(x._t);x._t=setTimeout(saveTexts,1200)},drag=null;
+  ol.onclick=function(e){
+    var b=e.target.closest("button");if(!b||x.classList.contains("locked"))return;
+    var li=b.closest("li");
+    if(b.classList.contains("up")&&li.previousElementSibling)ol.insertBefore(li,li.previousElementSibling);
+    else if(b.classList.contains("dn")&&li.nextElementSibling)ol.insertBefore(li.nextElementSibling,li);
+    changed();
+  };
+  ol.ondragstart=function(e){
+    if(x.classList.contains("locked")){e.preventDefault();return}
+    drag=e.target.closest("li");e.dataTransfer.effectAllowed="move";e.dataTransfer.setData("text/plain","");
+  };
+  ol.ondragover=function(e){
+    if(!drag)return;e.preventDefault();
+    var li=e.target.closest("li");if(!li||li===drag)return;
+    var r=li.getBoundingClientRect();
+    ol.insertBefore(drag,e.clientY<r.top+r.height/2?li:li.nextSibling);
+  };
+  ol.ondrop=function(e){e.preventDefault()};
+  ol.ondragend=function(){drag=null;changed()};
+}
+function singleHtml(n,opts){
+  return '<div class="test" data-k="'+n+'"><p>Оберіть одну відповідь:</p>'
+    +opts.map(function(o){
+      return '<label class="opt"><input type="radio" name="q'+n+'" value="'+esc(o)+'"><span>'+esc(o)+'</span></label>';
+    }).join("")+'</div>';
+}
+function answerHtml(n,type,opts){
+  if(type==="text")return '<label for="tx'+n+'"><p>Ваша відповідь</p></label><textarea id="tx'+n+'" data-k="'+n+'" maxlength="20000"></textarea>';
+  if(type==="test1"||type==="test2"){
+    if(!opts||!opts.length)return '<p class="err" style="min-height:0">Варіанти відповідей не задано. Зверніться до організатора.</p>';
+    var one=(type==="test2");                    // test2 = одна відповідь, test1 = кілька
+    return '<div class="test" data-k="'+n+'"><p>'+(one?'Оберіть одну відповідь:':'Оберіть відповідь(і):')+'</p>'
+      +opts.map(function(o){
+        return '<label class="opt"><input type="'+(one?'radio':'checkbox')+'"'+(one?' name="q'+n+'"':'')+' value="'+esc(o)+'"><span>'+esc(o)+'</span></label>';
+      }).join("")+'</div>';
+  }
+  if(type==="tf2")return singleHtml(n,["Правда","Неправда"]);
+  if(type==="tf1")return singleHtml(n,["True","False"]);
+  if(type==="match"){
+    if(!opts||!opts.l||!opts.l.length||!opts.r||!opts.r.length)return '<p class="err" style="min-height:0">Варіанти відповідей не задано. Зверніться до організатора.</p>';
+      var h='<div class="test" data-k="'+n+'"><p>Оберіть для кожного рядка одну відповідь:</p><div style="overflow-x:auto"><table class="match"><thead><tr><th></th>'
+        +opts.r.map(function(o){return '<th>'+esc(o)+'</th>'}).join("")+'</tr></thead><tbody>';
+      opts.l.forEach(function(l,i){
+        h+='<tr><th scope="row">'+esc(l)+'</th>'+opts.r.map(function(o){
+          return '<td><input type="radio" name="q'+n+'_'+i+'" value="'+esc(l+" → "+o)+'" aria-label="'+esc(l+" → "+o)+'"></td>';
+        }).join("")+'</tr>';
+    });
+    return h+'</tbody></table></div></div>';
+  }
+  if(type==="seq")return seqHtml(n,opts);
+  return '<label class="upbtn">Додати файл відповіді<input type="file" multiple accept=".pdf,.jpg,.jpeg,.png,.webp,.heic,.doc,.docx,.txt" data-k="'+n+'"></label><div class="flist" id="fl'+n+'"></div>';
+}
+function saveTexts(final){
+  var list=Array.prototype.filter.call(answerEls(),function(x){return getVal(x)!==x.dataset.saved});
+  if(!list.length||(st.locked&&final!==true))return Promise.resolve(true);
+  return Promise.all(list.map(function(x){
+    var v=getVal(x);
+    return api({action:"text",code:st.code,task:+x.dataset.k,text:v}).then(function(d){
+      if(d.ok){x.dataset.saved=v;return true}
+      if(d.error==="closed"&&!st.ending)endExam();
+      return false;
+    }).catch(function(){return false});
+  })).then(function(a){return a.every(Boolean)});
+}
+function afterSubmit(d){if(d&&d.proctor)showProct();else show("s-done")}
+// Час вийшов: блокуємо відповіді, зберігаємо введене й здаємо завдання автоматично
+function endExam(){
+  if(st.ending)return;st.ending=true;clearInterval(tmr);clearInterval(st.tsv);$("timer").textContent="";
+  document.querySelectorAll("#tasks .upbtn").forEach(function(x){x.style.display="none"});
+  document.querySelectorAll("#tasks .fi button").forEach(function(x){x.remove()});
+  document.querySelectorAll("#tasks textarea").forEach(function(x){x.readOnly=true});
+  document.querySelectorAll("#tasks .test input").forEach(function(x){x.disabled=true});
+  document.querySelectorAll("#tasks .seq").forEach(function(x){x.classList.add("locked");x.querySelectorAll("button").forEach(function(b){b.disabled=true});x.querySelectorAll("li").forEach(function(li){li.draggable=false})});
+  $("b-send").hidden=true;$("sure").hidden=true;
+  $("x-err").textContent="Олімпіаду завершено. Зберігаємо відповіді…";
+  saveTexts(true).then(function(){
+    st.locked=true;
+    return api({action:"finish",code:st.code,auto:true}).catch(function(){return null});
+  }).then(function(d){
+    if(d&&d.ok){afterSubmit(d)}
+    else $("x-err").textContent="Олімпіаду завершено. Збережено все, що встигли ввести.";
+  });
+}
+function startExam(){
+  st.locked=false;st.ending=false;clearInterval(tmr);
+  function tick(){
+    if(!st.until){$("timer").textContent="";return}
+    var left=st.until-(Date.now()+st.off);
+    if(left<=0){endExam();return}
+    var s=Math.floor(left/1000),h=Math.floor(s/3600),m=Math.floor(s%3600/60);
+    $("timer").textContent="Залишилось: "+(h?h+" год ":"")+m+" хв "+(s%60)+" с";
+  }
+  tick();tmr=setInterval(tick,1000);
+}
+var TASKERR={"no folder":"Папку цієї олімпіади не знайдено на Диску. Зверніться до організатора.","no class":"Для вашого класу немає папки «завдання». Зверніться до організатора.","no pdf":"У папці «завдання» вашого класу немає PDF-файлів. Зверніться до організатора."};
+async function openExam(){
+  $("ex-title").textContent=st.olymp||"Олімпіада";
+  $("ex-who").textContent=st.fio;
+  $("tasks").innerHTML="<p>Завантаження завдань…</p>";
+  $("x-err").textContent="";$("b-send").hidden=true;
+  show("s-exam");
+  try{
+    var r=await api({action:"files",code:st.code});
+    if(!r.ok)throw new Error(r.error||"none");if(!r.files.length)throw new Error("no pdf");
+    $("tasks").innerHTML=r.files.map(function(f,k){
+      return '<div class="task"><span class="meta">Завдання '+(k+1)+' з '+r.files.length+'</span><div class="pages" id="pg'+k+'"><p>Завантаження…</p></div>'+answerHtml(k+1,(r.types||[])[k],(r.opts||[])[k])+'</div>'}).join("");
+    startExam();
+    answerEls().forEach(function(x){
+      var v=(st.texts||{})[x.dataset.k]||"";
+      if(x.classList.contains("seq")){initSeq(x,v);x.dataset.saved=v||getVal(x);return}
+      if(x.tagName==="TEXTAREA"){x.value=v;x.onblur=saveTexts}
+      else{
+        var picked=v.split("\n");
+        x.querySelectorAll("input").forEach(function(c){c.checked=picked.indexOf(c.value)>=0});
+        x.addEventListener("change",function(){clearTimeout(x._t);x._t=setTimeout(saveTexts,1200)});
+      }
+      x.dataset.saved=v;
+    });
+    clearInterval(st.tsv);st.tsv=setInterval(saveTexts,20000);
+    (st.files||[]).forEach(function(f){var l=$("fl"+f.task);if(l)fileRow(l,f)});
+    document.querySelectorAll("#tasks input[type=file]").forEach(function(x){
+      x.onchange=function(){uploadFiles(+x.dataset.k,x.files,$("fl"+x.dataset.k));x.value=""};
+    });
+    for(var i=0;i<r.files.length;i++){
+      var box=$("pg"+i),p=await api({action:"pdf",code:st.code,id:r.files[i].id});
+      if(!p.ok)throw new Error("pdf");
+      var bytes=b64ToBytes(p.b64),mime=p.mime||(r.mimes||[])[i]||"application/pdf";
+      box.innerHTML="";
+      if((r.dl||[])[i])addDownload(box,bytes,r.files[i].name||("Завдання-"+(i+1)),mime);
+      if(mime==="application/pdf")await renderPdf(bytes,box);
+      else await renderImage(bytes,mime,box);
+    }
+    $("b-send").hidden=false;
+  }catch(e){
+    $("tasks").innerHTML='<p class="err" style="min-height:0">'+(TASKERR[e&&e.message]||"Не вдалося завантажити завдання. Оновіть сторінку або зверніться до організатора.")+(r&&r.where?'<br><small style="color:var(--mute)">Шукали: '+r.where.replace(/</g,"&lt;")+'</small>':'')+'</p>';
+  }
+}
+$("b-code").onclick=enter;
+$("code").onkeydown=function(e){if(e.key==="Enter")enter()};
+// exam
+$("b-send").onclick=function(){
+  if(document.querySelector("#tasks .fi.ph")){$("x-err").textContent="Зачекайте: файли ще завантажуються.";return}
+  $("x-err").textContent="";$("b-send").hidden=true;$("sure").hidden=false;
+};
+$("sure-no").onclick=function(){$("sure").hidden=true;$("b-send").hidden=false};
+$("sure-yes").onclick=function(){
+  var b=$("sure-yes");b.disabled=true;$("sure-no").disabled=true;
+  saveTexts(true).then(function(ok){
+    if(!ok)throw 0;
+    return api({action:"finish",code:st.code});
+  }).then(function(d){
+    if(!d.ok){if(d.error==="closed"){endExam();return}throw 0}
+    st.locked=true;clearInterval(tmr);clearInterval(st.tsv);afterSubmit(d);
+  }).catch(function(){if(!st.ending){$("x-err").textContent="Не вдалося здати. Спробуйте ще раз.";$("sure").hidden=true;$("b-send").hidden=false}})
+  .finally(function(){b.disabled=false;$("sure-no").disabled=false});
+};
+
+// ---------- прокторінг (MP4) ----------
+var PCH=8*1024*1024;
+function showProct(){$("pfile").value="";$("pfile").disabled=false;$("pname").textContent="";$("p-st").textContent="";$("pbar").hidden=true;$("b-proct").disabled=true;show("s-proct")}
+$("pfile").onchange=function(){
+  var f=this.files[0];
+  if(!f){$("b-proct").disabled=true;return}
+  if(!/\.mp4$/i.test(f.name)){$("p-st").textContent="Потрібен файл у форматі MP4.";$("b-proct").disabled=true;this.value="";return}
+  $("p-st").textContent="";$("pname").textContent=f.name+" · "+Math.round(f.size/1048576)+" МБ";$("b-proct").disabled=false;
+};
+function putChunk(url,blob,start,total,onp){
+  return new Promise(function(res,rej){
+    var x=new XMLHttpRequest();x.open("PUT",url);
+    x.setRequestHeader("Content-Range","bytes "+start+"-"+(start+blob.size-1)+"/"+total);
+    x.upload.onprogress=function(e){if(e.lengthComputable)onp(start+e.loaded)};
+    x.onload=function(){res(x)};x.onerror=function(){rej(new Error("мережа"))};x.send(blob);
+  });
+}
+$("b-proct").onclick=async function(){
+  var f=$("pfile").files[0];if(!f)return;
+  var b=this;b.disabled=true;$("pfile").disabled=true;$("p-st").textContent="Підготовка…";$("pbar").hidden=false;$("pbar").value=0;
+  try{
+    var s=await api({action:"p_start",code:st.code,size:f.size,origin:location.origin});
+    if(!s.ok)throw new Error(s.error||"сесія");
+    var start=0,fileId=null,tries=0,pr=function(done){var pc=Math.min(100,Math.round(done/f.size*100));$("pbar").value=pc;$("p-st").textContent="Завантаження: "+pc+"% — не закривайте сторінку"};
+    while(start<f.size){
+      var end=Math.min(start+PCH,f.size),x;
+      try{x=await putChunk(s.url,f.slice(start,end),start,f.size,pr)}
+      catch(e){if(++tries>3)throw e;await new Promise(function(r){setTimeout(r,2000)});continue}
+      tries=0;
+      if(x.status===308){var rg=x.getResponseHeader("Range");start=rg?(+rg.split("-")[1]+1):end;continue}
+      if(x.status===200||x.status===201){fileId=JSON.parse(x.responseText).id;start=f.size;break}
+      throw new Error("код "+x.status);
+    }
+    if(!fileId)throw new Error("немає id файлу");
+    var d=await api({action:"p_done",code:st.code,id:fileId});
+    if(!d.ok)throw new Error(d.error||"завершення");
+    show("s-done");
+  }catch(e){
+    $("p-st").textContent="Не вдалося завантажити ("+((e&&e.message)||"помилка")+"). Натисніть «Завантажити» ще раз.";
+    $("pfile").disabled=false;b.disabled=false;
+  }
+};
+$("b-home").onclick=function(){$("email").value="";st={email:"",fio:"",olymp:""};show("s-email")};
+document.addEventListener("contextmenu",function(e){if(e.target.closest&&e.target.closest(".pages"))e.preventDefault()});
+syncSchool();loadGeo();
+(function(){var p=new URLSearchParams(location.hash.slice(1)),e=p.get("e");if(e){st.email=e;st.fio=p.get("n")||"";st.teachers=p.get("t")||"";$("email").value=e;if(st.fio)$("fio").value=st.fio;if(st.teachers)$("tch").value=st.teachers;toChoice()}})();
+// enter key on email/name
+$("email").onkeydown=function(e){if(e.key==="Enter")$("b-email").click()};
+$("fio").onkeydown=function(e){if(e.key==="Enter")$("b-name").click()};
+</script>
+</body>
+</html>
