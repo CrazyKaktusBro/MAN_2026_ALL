@@ -3,6 +3,7 @@ GS: https://script.google.com/home/projects/1EJ59OeTXyJ_Isp0cT4IsINTHo5Y7P4DErEY
 
 HTML: https://github.com/CrazyKaktusBro/MAN_2026/
 
-Site: https://crazykaktusbro.github.io/MAN_2026/index.html
+Site: 
+https://crazykaktusbro.github.io/MAN_2026/index.html
       
-      https://crazykaktusbro.github.io/MAN_2026/check.html
+https://crazykaktusbro.github.io/MAN_2026/check.html
